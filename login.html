@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | IMS Events</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-page">
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <h2>IMS Events</h2>
+        </div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/events">Events</a></li>
+            <li><a href="/register">Student Registration</a></li>
+            <li><a href="/admin">Admin Login</a></li>
+        </ul>
+
+    </nav>
+
+
+    <section class="login-section">
+
+        <div class="login-container">
+
+            <div class="login-icon">
+                ADMIN
+            </div>
+
+            <h1>Admin Login</h1>
+
+            <p class="login-subtitle">
+                Login to manage college events and registrations
+            </p>
+
+
+            {% if error %}
+
+            <div class="login-error">
+                {{ error }}
+            </div>
+
+            {% endif %}
+
+
+            <form method="POST" action="/admin">
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter admin username"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter admin password"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit" class="login-btn">
+                    Login to Dashboard
+                </button>
+
+            </form>
+
+
+            <div class="login-info">
+
+                <p>
+                    Authorized administrators only.
+                </p>
+
+            </div>
+
+
+            <div class="admin-login-link">
+
+                <a href="/user_login">
+                    Student Login 
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        <div class="footer-content">
+
+            <h3>IMS Events</h3>
+
+            <p>
+                College Event Management &
+                Student Registration System
+            </p>
+
+            <p>
+                 2026 IMS Noida | CCS University | BCA Minor Project
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
+
+

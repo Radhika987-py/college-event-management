@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Event | IMS Events</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <h2>IMS Events</h2>
+        </div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/events">Events</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+
+        <h1>Edit Event</h1>
+
+        <p>
+            Update the details of your college event
+        </p>
+
+    </section>
+
+
+    <!-- EDIT EVENT FORM -->
+    <section class="add-event-section">
+
+        <div class="add-event-container">
+
+            <div class="form-heading">
+
+                <h2>Update Event Details</h2>
+
+                <p>
+                    Modify the information below and save your changes.
+                </p>
+
+            </div>
+
+
+            <form method="POST"
+                  action="/edit_event/{{ event[0] }}">
+
+
+                <!-- EVENT NAME -->
+                <div class="form-group">
+
+                    <label for="event_name">
+                        Event Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="event_name"
+                        name="event_name"
+                        value="{{ event[1] }}"
+                        placeholder="Enter event name"
+                        required>
+
+                </div>
+
+
+                <!-- EVENT DATE -->
+                <div class="form-group">
+
+                    <label for="event_date">
+                        Event Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="event_date"
+                        name="event_date"
+                        value="{{ event[2] }}"
+                        required>
+
+                </div>
+
+
+                <!-- VENUE -->
+                <div class="form-group">
+
+                    <label for="venue">
+                        Venue
+                    </label>
+
+                    <input
+                        type="text"
+                        id="venue"
+                        name="venue"
+                        value="{{ event[3] }}"
+                        placeholder="Enter event venue"
+                        required>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+                <div class="form-group">
+
+                    <label for="description">
+                        Event Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="5"
+                        placeholder="Enter event description"
+                        required>{{ event[4] }}</textarea>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+                <div class="form-buttons">
+
+                    <button
+                        type="submit"
+                        class="submit-btn">
+                         Update Event
+                    </button>
+
+                    <a
+                        href="/events"
+                        class="cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-content">
+
+            <h3>IMS Events</h3>
+
+            <p>
+                College Event Management & Student Registration System
+            </p>
+
+            <p>
+                 2026 IMS Noida | CCS University | BCA Minor Project
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
+

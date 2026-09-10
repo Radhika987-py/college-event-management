@@ -1,0 +1,405 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Events | IMS Events</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <h2>IMS Events</h2>
+    </div>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/events" class="active">Events</a></li>
+        <li><a href="/register">Student Registration</a></li>
+        <li><a href="/admin">Admin Login</a></li>
+    </ul>
+
+</nav>
+
+
+<!-- ================= PAGE HERO ================= -->
+
+<section class="events-hero">
+
+    <div class="events-hero-content">
+
+        <span class="events-label">
+            IMS COLLEGE ACTIVITIES
+        </span>
+
+        <h1>
+            Discover Your Next
+            <span>College Event</span>
+        </h1>
+
+        <p>
+            Explore technical, cultural, academic and competitive
+            events happening at your college.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ADMIN ACTION BAR ================= -->
+
+<div class="events-admin-bar">
+
+    <a href="/add_event" class="add-event-page-btn">
+        <span class="plus-symbol">+</span>
+        Add New Event
+    </a>
+
+    <a href="/dashboard" class="events-dashboard-btn">
+        Dashboard
+    </a>
+
+</div>
+
+
+<!-- ================= EVENTS SECTION ================= -->
+
+<section class="events-page">
+
+
+    <!-- SEARCH -->
+
+    <div class="events-top-section">
+
+        <div>
+            <span class="events-section-label">
+                EXPLORE
+            </span>
+
+            <h2>Available Events</h2>
+        </div>
+
+
+        <div class="event-search">
+
+            <input
+                type="text"
+                id="eventSearch"
+                placeholder="Search event or venue..."
+                onkeyup="searchEvents()"
+            >
+
+        </div>
+
+    </div>
+
+
+    <!-- EVENT GRID -->
+
+    <div class="event-grid" id="eventGrid">
+
+        {% for event in events %}
+
+        <div class="modern-event-card">
+
+
+            <!-- EVENT PHOTO -->
+
+            <div class="event-photo event-photo-{{ loop.index }}">
+
+                <div class="event-photo-overlay">
+
+                    <span>
+                        COLLEGE EVENT
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- EVENT CONTENT -->
+
+            <div class="modern-event-content">
+
+
+                <div class="event-category-tag">
+                    FEATURED EVENT
+                </div>
+
+
+                <h2>
+                    {{ event[1] }}
+                </h2>
+
+
+                <p class="event-description-modern">
+                    {{ event[4] }}
+                </p>
+
+
+                <!-- DETAILS -->
+
+                <div class="event-detail-row">
+
+                    <div class="event-detail-item">
+
+                        <div class="detail-icon">
+                            DATE
+                        </div>
+
+                        <div>
+                            <small>Event Date</small>
+                            <strong>{{ event[2] }}</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="event-detail-item">
+
+                        <div class="detail-icon">
+                            VENUE
+                        </div>
+
+                        <div>
+                            <small>Location</small>
+                            <strong>{{ event[3] }}</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REGISTER -->
+
+                <a href="/event_register/{{ event[0] }}"
+                   class="modern-register-btn">
+
+                    Register Now
+
+                </a>
+
+
+                <!-- ADMIN ACTIONS -->
+
+                <div class="modern-admin-actions">
+
+                    <a href="/edit_event/{{ event[0] }}"
+                       class="modern-edit-btn">
+
+                        Edit Event
+
+                    </a>
+
+
+                    <a href="/delete_event/{{ event[0] }}"
+                       class="modern-delete-btn"
+                       onclick="return confirm('Are you sure you want to delete this event?');">
+
+                        Delete
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- ================= EMPTY STATE ================= -->
+
+    {% if not events %}
+
+    <div class="modern-no-events">
+
+        <div class="empty-event-icon">
+            EVENTS
+        </div>
+
+        <span class="events-section-label">
+            EVENT MANAGEMENT
+        </span>
+
+        <h2>No Events Available</h2>
+
+        <p>
+            There are currently no events available.
+            Create a new event to get started.
+        </p>
+
+        <a href="/add_event" class="add-event-page-btn">
+            <span class="plus-symbol">+</span>
+            Create New Event
+        </a>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- BACK -->
+
+    <div class="events-back">
+
+        <a href="/" class="back-btn">
+            Back to Home
+        </a>
+
+    </div>
+
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="events-cta">
+
+    <div>
+
+        <span>
+            MAKE YOUR COLLEGE EXPERIENCE BETTER
+        </span>
+
+        <h2>
+            Find an Event That Interests You
+        </h2>
+
+        <p>
+            Participate, learn new skills and connect
+            with students through exciting college activities.
+        </p>
+
+        <a href="/register">
+            Student Registration
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="professional-footer">
+
+    <div class="footer-grid">
+
+        <div class="footer-about">
+
+            <h3>IMS Events</h3>
+
+            <p>
+                College Event Management &
+                Student Registration System.
+            </p>
+
+            <p>
+                A BCA Minor Project for efficient
+                college event management.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h4>Quick Links</h4>
+
+            <a href="/">Home</a>
+            <a href="/events">Events</a>
+            <a href="/register">Student Registration</a>
+            <a href="/admin">Admin Login</a>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h4>Management</h4>
+
+            <a href="/add_event">Add Event</a>
+            <a href="/students">Students</a>
+            <a href="/registrations">Registrations</a>
+            <a href="/dashboard">Dashboard</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            2026 IMS Noida | CCS University | BCA Minor Project
+        </p>
+
+        <p>
+            College Event Management System
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= SEARCH SCRIPT ================= -->
+
+<script>
+
+function searchEvents() {
+
+    let input =
+        document.getElementById("eventSearch")
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    let cards =
+        document.querySelectorAll(".modern-event-card");
+
+
+    cards.forEach(function(card) {
+
+        let text =
+            card.innerText.toLowerCase();
+
+
+        if (text.includes(input)) {
+
+            card.style.display = "";
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+
+</body>
+</html>

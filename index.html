@@ -1,0 +1,461 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>College Event Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <h2>College Event Management</h2>
+    </div>
+
+    <ul>
+        <li>
+            <a href="/">Home</a>
+        </li>
+
+        <li>
+            <a href="/events">Events</a>
+        </li>
+
+        <li>
+            <a href="/register">Student Registration</a>
+        </li>
+
+        <li>
+            <a href="/user_login">Student Login</a>
+        </li>
+
+        <li>
+            <a href="/admin">Admin Login</a>
+        </li>
+    </ul>
+
+</nav>
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="home-hero">
+
+    <div class="home-hero-content">
+
+        <div class="hero-text">
+
+            <div class="hero-label">
+                IMS COLLEGE ACTIVITIES
+            </div>
+
+            <h1>
+                Discover Your Next
+                <span>College Event</span>
+            </h1>
+
+            <p>
+                Explore technical, cultural, academic and competitive
+                events happening at your college. Register easily and
+                take part in exciting campus activities.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="/events"
+                   class="home-btn primary-btn">
+                    Explore Events
+                </a>
+
+                <a href="/register"
+                   class="home-btn secondary-btn">
+                    Student Registration
+                </a>
+
+                <a href="/user_login"
+                   class="home-btn login-home-btn">
+                    Student Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= INTRO ================= -->
+
+<section class="home-intro">
+
+    <div class="section-heading">
+
+        <div class="small-title">
+            COLLEGE EVENT MANAGEMENT
+        </div>
+
+        <h2>
+            Everything You Need for
+            <span>Campus Events</span>
+        </h2>
+
+        <p>
+            A simple platform to discover college events,
+            register as a student and keep event participation
+            organized.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="modern-features">
+
+    <div class="feature-box">
+
+        <div class="feature-number">
+            01
+        </div>
+
+        <h3>
+            Discover Events
+        </h3>
+
+        <p>
+            Find upcoming technical, cultural, academic
+            and competitive college events.
+        </p>
+
+    </div>
+
+
+    <div class="feature-box">
+
+        <div class="feature-number">
+            02
+        </div>
+
+        <h3>
+            Easy Registration
+        </h3>
+
+        <p>
+            Register students and participate in selected
+            college events easily.
+        </p>
+
+    </div>
+
+
+    <div class="feature-box">
+
+        <div class="feature-number">
+            03
+        </div>
+
+        <h3>
+            Event Management
+        </h3>
+
+        <p>
+            Administrators can create, update and manage
+            college event information.
+        </p>
+
+    </div>
+
+
+    <div class="feature-box">
+
+        <div class="feature-number">
+            04
+        </div>
+
+        <h3>
+            Organized Records
+        </h3>
+
+        <p>
+            Student and event registration information
+            is maintained in one system.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= UPCOMING EVENTS ================= -->
+
+<section class="upcoming-section">
+
+    <div class="section-heading">
+
+        <div class="small-title">
+            CAMPUS ACTIVITIES
+        </div>
+
+        <h2>
+            Explore
+            <span>Upcoming Events</span>
+        </h2>
+
+        <p>
+            Take part in activities that help you learn,
+            participate and grow.
+        </p>
+
+    </div>
+
+
+    <div class="home-event-grid">
+
+
+        <!-- HACKATHON -->
+
+        <div class="home-event-card">
+
+            <img src="{{ url_for(
+                'static',
+                filename='images/hackathon.jpg'
+            ) }}"
+            alt="Hackathon">
+
+            <div class="home-event-content">
+
+                <h3>
+                    Hackathon
+                </h3>
+
+                <p>
+                    Technical and innovation based
+                    college event.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CULTURAL FEST -->
+
+        <div class="home-event-card">
+
+            <img src="{{ url_for(
+                'static',
+                filename='images/cultural-fest.jpg'
+            ) }}"
+            alt="Cultural Fest">
+
+            <div class="home-event-content">
+
+                <h3>
+                    Cultural Fest
+                </h3>
+
+                <p>
+                    Celebrate creativity, culture
+                    and student talent.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- AI WORKSHOP -->
+
+        <div class="home-event-card">
+
+            <img src="{{ url_for(
+                'static',
+                filename='images/ai-workshop.jpg'
+            ) }}"
+            alt="AI Workshop">
+
+            <div class="home-event-content">
+
+                <h3>
+                    AI Workshop
+                </h3>
+
+                <p>
+                    Learn about modern technology
+                    and artificial intelligence.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CODING CONTEST -->
+
+        <div class="home-event-card">
+
+            <img src="{{ url_for(
+                'static',
+                filename='images/coding-contest.jpg'
+            ) }}"
+            alt="Coding Contest">
+
+            <div class="home-event-content">
+
+                <h3>
+                    Coding Contest
+                </h3>
+
+                <p>
+                    Test your programming and
+                    problem-solving skills.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="events-bottom-button">
+
+        <a href="/events"
+           class="view-all-btn">
+            View All Events
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="home-cta">
+
+    <div class="cta-content">
+
+        <div class="small-title">
+            GET STARTED
+        </div>
+
+        <h2>
+            Be Part of Your College Events
+        </h2>
+
+        <p>
+            Explore events, complete your student registration
+            and participate in activities happening across
+            the campus.
+        </p>
+
+        <div class="cta-buttons">
+
+            <a href="/events"
+               class="cta-primary">
+                Explore Events
+            </a>
+
+            <a href="/user_login"
+               class="cta-secondary">
+                Student Login
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="professional-footer">
+
+    <div class="footer-grid">
+
+
+        <div class="footer-about">
+
+            <h3>
+                College Event Management
+            </h3>
+
+            <p>
+                A web-based platform for managing college
+                events and student registrations in an
+                organized way.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h4>
+                Quick Links
+            </h4>
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/events">
+                Events
+            </a>
+
+            <a href="/register">
+                Student Registration
+            </a>
+
+            <a href="/user_login">
+                Student Login
+            </a>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h4>
+                Management
+            </h4>
+
+            <a href="/admin">
+                Admin Login
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <span>
+            College Event Management System
+        </span>
+
+        <span>
+            Student Project
+        </span>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

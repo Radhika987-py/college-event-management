@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login - College Event Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-page">
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            College Event Management
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/events">Events</a></li>
+            <li><a href="/register">Student Registration</a></li>
+            <li><a href="/admin">Admin Login</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="login-hero">
+
+    <div class="login-card">
+
+        <div class="login-image">
+            <img src="{{ url_for('static', filename='images/college-banner.jpg') }}"
+                 alt="College Event">
+            <div class="login-overlay">
+                <h1>Welcome Back</h1>
+                <p>Login to explore college events and manage your registrations.</p>
+            </div>
+        </div>
+
+        <div class="login-form-area">
+
+            <div class="login-heading">
+                <span class="login-label">STUDENT PORTAL</span>
+                <h2>Student Login</h2>
+                <p>Enter your account details to continue.</p>
+            </div>
+
+            {% if error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/user_login">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           placeholder="Enter your username"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Enter your password"
+                           required>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="login-divider">
+                <span>OR</span>
+            </div>
+
+            <a href="/register" class="create-account-btn">
+                Create Student Account
+            </a>
+
+            <a href="/events" class="back-events">
+                Browse Events
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div>
+            <h3>College Event Management</h3>
+            <p>Making college events easier to discover, register and manage.</p>
+        </div>
+
+        <div>
+            <h4>Quick Links</h4>
+            <a href="/">Home</a>
+            <a href="/events">Events</a>
+            <a href="/register">Student Registration</a>
+        </div>
+
+        <div>
+            <h4>Account</h4>
+            <a href="/user_login">Student Login</a>
+            <a href="/admin">Admin Login</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        College Event Management and Student Registration System
+    </div>
+</footer>
+
+</body>
+</html>

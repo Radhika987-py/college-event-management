@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add New Event | IMS Events</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            IMS Events
+        </div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/events">Events</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <h1>Add New Event</h1>
+        <p>Create and publish a new college event</p>
+    </section>
+
+
+    <!-- ADD EVENT FORM -->
+    <section class="add-event-section">
+
+        <div class="add-event-container">
+
+            <div class="form-heading">
+                <h2>Event Details</h2>
+                <p>Enter the information below to create an event.</p>
+            </div>
+
+            <form method="POST" action="/add_event">
+
+                <!-- EVENT NAME -->
+                <div class="form-group">
+                    <label for="event_name">Event Name</label>
+
+                    <input
+                        type="text"
+                        id="event_name"
+                        name="event_name"
+                        placeholder="Enter event name"
+                        required>
+                </div>
+
+
+                <!-- EVENT DATE -->
+                <div class="form-group">
+                    <label for="event_date">Event Date</label>
+
+                    <input
+                        type="date"
+                        id="event_date"
+                        name="event_date"
+                        required>
+                </div>
+
+
+                <!-- VENUE -->
+                <div class="form-group">
+                    <label for="venue">Venue</label>
+
+                    <input
+                        type="text"
+                        id="venue"
+                        name="venue"
+                        placeholder="Enter event venue"
+                        required>
+                </div>
+
+
+                <!-- DESCRIPTION -->
+                <div class="form-group">
+                    <label for="description">Event Description</label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Enter event description"
+                        rows="5"
+                        required></textarea>
+                </div>
+
+
+                <!-- BUTTONS -->
+                <div class="form-buttons">
+
+                    <button type="submit" class="submit-btn">
+                        + Add Event
+                    </button>
+
+                    <a href="/dashboard" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p> IMS Noida | CCS University | BCA Minor Project</p>
+    </footer>
+
+</body>
+</html>
+

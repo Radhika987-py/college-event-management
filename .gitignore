@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+college_event_db.sql
+.env
+.venv/
+venv/
+test_db.py

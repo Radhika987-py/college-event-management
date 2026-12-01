@@ -1,0 +1,510 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | IMS Events</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar dashboard-navbar">
+
+    <div class="logo">
+        <h2>IMS Events</h2>
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="/">Home</a>
+        </li>
+
+        <li>
+            <a href="/events">Events</a>
+        </li>
+
+        <li>
+            <a href="/students">Students</a>
+        </li>
+
+        <li>
+            <a href="/registrations">Registrations</a>
+        </li>
+
+        <li>
+            <a href="/admin_logout"
+               class="logout-link">
+                Logout
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- ================= DASHBOARD HERO ================= -->
+
+<section class="dashboard-hero">
+
+    <div class="dashboard-hero-content">
+
+        <div>
+
+            <span class="dashboard-label">
+                ADMINISTRATION PANEL
+            </span>
+
+            <h1>
+                Welcome to
+                <span>Admin Dashboard</span>
+            </h1>
+
+            <p>
+                Manage college events, students and event
+                registrations from one central dashboard.
+            </p>
+
+            <div class="dashboard-hero-buttons">
+
+                <a href="/add_event"
+                   class="dashboard-primary-btn">
+
+                    <span class="plus-symbol">+</span>
+                    Add New Event
+
+                </a>
+
+                <a href="/events"
+                   class="dashboard-secondary-btn">
+
+                    Manage Events
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATISTICS ================= -->
+
+<section class="dashboard-main">
+
+    <div class="dashboard-section-heading">
+
+        <span>
+            OVERVIEW
+        </span>
+
+        <h2>
+            System Statistics
+        </h2>
+
+        <p>
+            A quick overview of your college event management system.
+        </p>
+
+    </div>
+
+
+    <div class="dashboard-stats">
+
+
+        <!-- STUDENTS -->
+
+        <div class="dashboard-stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon">
+                    STUDENTS
+                </div>
+
+                <span class="stat-label">
+                    REGISTERED
+                </span>
+
+            </div>
+
+            <h3>
+                {{ total_students }}
+            </h3>
+
+            <p>
+                Total Students
+            </p>
+
+            <a href="/students">
+                View Students
+            </a>
+
+        </div>
+
+
+        <!-- EVENTS -->
+
+        <div class="dashboard-stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon">
+                    EVENTS
+                </div>
+
+                <span class="stat-label">
+                    AVAILABLE
+                </span>
+
+            </div>
+
+            <h3>
+                {{ total_events }}
+            </h3>
+
+            <p>
+                Total Events
+            </p>
+
+            <a href="/events">
+                View Events
+            </a>
+
+        </div>
+
+
+        <!-- REGISTRATIONS -->
+
+        <div class="dashboard-stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon">
+                    REG
+                </div>
+
+                <span class="stat-label">
+                    PARTICIPANTS
+                </span>
+
+            </div>
+
+            <h3>
+                {{ total_registrations }}
+            </h3>
+
+            <p>
+                Total Registrations
+            </p>
+
+            <a href="/registrations">
+                View Registrations
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ================= MANAGEMENT ================= -->
+
+    <div class="dashboard-management">
+
+
+        <div class="dashboard-management-heading">
+
+            <span>
+                MANAGEMENT
+            </span>
+
+            <h2>
+                Quick Actions
+            </h2>
+
+            <p>
+                Access the most frequently used management features.
+            </p>
+
+        </div>
+
+
+        <div class="management-grid">
+
+
+            <!-- ADD EVENT -->
+
+            <a href="/add_event"
+               class="management-card">
+
+                <div class="management-number">
+                    01
+                </div>
+
+                <h3>
+                    Add New Event
+                </h3>
+
+                <p>
+                    Create and publish a new college event
+                    with date, venue and description.
+                </p>
+
+                <span class="management-link">
+                    Create Event
+                </span>
+
+            </a>
+
+
+            <!-- EVENTS -->
+
+            <a href="/events"
+               class="management-card">
+
+                <div class="management-number">
+                    02
+                </div>
+
+                <h3>
+                    Manage Events
+                </h3>
+
+                <p>
+                    View, edit and delete existing college
+                    events from the event management page.
+                </p>
+
+                <span class="management-link">
+                    Manage Events
+                </span>
+
+            </a>
+
+
+            <!-- STUDENTS -->
+
+            <a href="/students"
+               class="management-card">
+
+                <div class="management-number">
+                    03
+                </div>
+
+                <h3>
+                    Registered Students
+                </h3>
+
+                <p>
+                    View student details and manage
+                    student registration records.
+                </p>
+
+                <span class="management-link">
+                    View Students
+                </span>
+
+            </a>
+
+
+            <!-- REGISTRATIONS -->
+
+            <a href="/registrations"
+               class="management-card">
+
+                <div class="management-number">
+                    04
+                </div>
+
+                <h3>
+                    Event Registrations
+                </h3>
+
+                <p>
+                    Monitor students registered for
+                    different college events.
+                </p>
+
+                <span class="management-link">
+                    View Registrations
+                </span>
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+<!-- ================= INFORMATION BANNER ================= -->
+
+<section class="dashboard-info-section">
+
+    <div class="dashboard-info-image">
+
+    </div>
+
+
+    <div class="dashboard-info-content">
+
+        <span>
+            IMS EVENT MANAGEMENT
+        </span>
+
+        <h2>
+            Everything You Need To Manage College Events
+        </h2>
+
+        <p>
+            The administration panel helps you organize
+            events, maintain student records and monitor
+            registrations in an efficient and simple way.
+        </p>
+
+
+        <div class="info-points">
+
+            <div>
+                <strong>01</strong>
+                <span>Manage college events</span>
+            </div>
+
+            <div>
+                <strong>02</strong>
+                <span>Maintain student records</span>
+            </div>
+
+            <div>
+                <strong>03</strong>
+                <span>Track event registrations</span>
+            </div>
+
+        </div>
+
+
+        <a href="/events"
+           class="info-button">
+
+            Explore Events
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="professional-footer">
+
+    <div class="footer-grid">
+
+
+        <div class="footer-about">
+
+            <h3>
+                IMS Events
+            </h3>
+
+            <p>
+                College Event Management &
+                Student Registration System.
+            </p>
+
+            <p>
+                BCA Minor Project for efficient
+                college event management.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h4>
+                Quick Links
+            </h4>
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/events">
+                Events
+            </a>
+
+            <a href="/students">
+                Students
+            </a>
+
+            <a href="/registrations">
+                Registrations
+            </a>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h4>
+                Admin
+            </h4>
+
+            <a href="/add_event">
+                Add Event
+            </a>
+
+            <a href="/dashboard">
+                Dashboard
+            </a>
+
+            <a href="/admin_logout">
+                Logout
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            2026 IMS Noida | CCS University | BCA Minor Project
+        </p>
+
+        <p>
+            College Event Management System
+        </p>
+
+    </div>
+
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Registration | IMS Events</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <h2>IMS Events</h2>
+        </div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/events">Events</a></li>
+            <li><a href="/user_login">Student Login</a></li>
+            <li><a href="/admin">Admin Login</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- Registration Section -->
+    <section class="registration-section">
+
+        <div class="registration-container">
+
+            <!-- Event Details -->
+            <div class="registration-event">
+
+                <div class="registration-icon">
+                    
+                </div>
+
+                <h1>Register for Event</h1>
+
+                <h2>{{ event[1] }}</h2>
+
+                <div class="event-details">
+
+                    <p>
+                        <strong> Date</strong>
+                        <br>
+                        {{ event[2] }}
+                    </p>
+
+                    <p>
+                        <strong> Venue</strong>
+                        <br>
+                        {{ event[3] }}
+                    </p>
+
+                </div>
+
+                <p class="registration-description">
+                    {{ event[4] }}
+                </p>
+
+            </div>
+
+
+            <!-- Registration Form -->
+            <div class="registration-form-box">
+
+                <h2>Student Registration</h2>
+
+                <p class="form-subtitle">
+                    Enter your Student ID to register for this event.
+                </p>
+
+                <form method="POST">
+
+                    <label for="student_id">
+                        Student ID
+                    </label>
+
+                    <input
+                        type="number"
+                        id="student_id"
+                        name="student_id"
+                        placeholder="Enter your Student ID"
+                        required
+                    >
+
+                    <button type="submit" class="submit-btn">
+                        Register for Event
+                    </button>
+
+                </form>
+
+                <a href="/events" class="back-btn registration-back">
+                     Back to Events
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="footer-content">
+
+            <h3>IMS Events</h3>
+
+            <p>
+                College Event Management & Student Registration System
+            </p>
+
+            <p>
+                 2026 IMS Noida | CCS University | BCA Minor Project
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
+

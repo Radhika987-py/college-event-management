@@ -1,0 +1,253 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Student | IMS Events</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <h2>IMS Events</h2>
+    </div>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/events">Events</a></li>
+        <li><a href="/register">Student Registration</a></li>
+        <li><a href="/admin">Admin Login</a></li>
+    </ul>
+
+</nav>
+
+
+<!-- ================= PAGE HEADER ================= -->
+
+<section class="page-header">
+
+    <h1>Edit Student</h1>
+
+    <p>
+        Update the student's registered information.
+    </p>
+
+</section>
+
+
+<!-- ================= EDIT FORM ================= -->
+
+<section class="edit-student-section">
+
+    <div class="edit-student-container">
+
+        <div class="edit-student-icon">
+            
+        </div>
+
+        <h2>Student Details</h2>
+
+        <p class="edit-student-subtitle">
+            Make the required changes and click Update Student.
+        </p>
+
+
+        <form method="POST" class="edit-student-form">
+
+            <!-- Name -->
+
+            <div class="form-group">
+
+                <label for="name">Full Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{ student[1] }}"
+                    placeholder="Enter full name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Email -->
+
+            <div class="form-group">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ student[2] }}"
+                    placeholder="Enter email address"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Phone -->
+
+            <div class="form-group">
+
+                <label for="phone">Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    value="{{ student[3] }}"
+                    placeholder="Enter phone number"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Course -->
+
+            <div class="form-group">
+
+                <label for="course">Course</label>
+
+                <select id="course" name="course" required>
+
+                    <option value="">Select your course</option>
+
+                    <option value="BCA"
+                        {% if student[4] == "BCA" %}selected{% endif %}>
+                        BCA
+                    </option>
+
+                    <option value="BBA"
+                        {% if student[4] == "BBA" %}selected{% endif %}>
+                        BBA
+                    </option>
+
+                    <option value="B.Com"
+                        {% if student[4] == "B.Com" %}selected{% endif %}>
+                        B.Com
+                    </option>
+
+                    <option value="BA"
+                        {% if student[4] == "BA" %}selected{% endif %}>
+                        BA
+                    </option>
+
+                    <option value="B.Sc"
+                        {% if student[4] == "B.Sc" %}selected{% endif %}>
+                        B.Sc
+                    </option>
+
+                    <option value="Other"
+                        {% if student[4] == "Other" %}selected{% endif %}>
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Semester -->
+
+            <div class="form-group">
+
+                <label for="semester">Semester</label>
+
+                <select id="semester" name="semester" required>
+
+                    <option value="">Select semester</option>
+
+                    <option value="1"
+                        {% if student[5]|string == "1" %}selected{% endif %}>
+                        1st Semester
+                    </option>
+
+                    <option value="2"
+                        {% if student[5]|string == "2" %}selected{% endif %}>
+                        2nd Semester
+                    </option>
+
+                    <option value="3"
+                        {% if student[5]|string == "3" %}selected{% endif %}>
+                        3rd Semester
+                    </option>
+
+                    <option value="4"
+                        {% if student[5]|string == "4" %}selected{% endif %}>
+                        4th Semester
+                    </option>
+
+                    <option value="5"
+                        {% if student[5]|string == "5" %}selected{% endif %}>
+                        5th Semester
+                    </option>
+
+                    <option value="6"
+                        {% if student[5]|string == "6" %}selected{% endif %}>
+                        6th Semester
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <div class="edit-student-buttons">
+
+                <button type="submit" class="update-student-btn">
+                     Update Student
+                </button>
+
+                <a href="/students" class="cancel-student-btn">
+                     Back to Students
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <h3>IMS Events</h3>
+
+        <p>
+            College Event Management & Student Registration System
+        </p>
+
+        <p>
+             2026 IMS Noida | CCS University | BCA Minor Project
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
+

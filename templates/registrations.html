@@ -1,0 +1,259 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Registrations | IMS Events</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <h2>IMS Events</h2>
+    </div>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/events">Events</a></li>
+        <li><a href="/register">Student Registration</a></li>
+        <li><a href="/admin">Admin Login</a></li>
+    </ul>
+
+</nav>
+
+
+<!-- ================= PAGE HEADER ================= -->
+
+<section class="page-header">
+
+    <h1>Event Registrations</h1>
+
+    <p>
+        View and manage student registrations for college events.
+    </p>
+
+</section>
+
+
+<!-- ================= REGISTRATIONS SECTION ================= -->
+
+<section class="registrations-section">
+
+    <div class="registrations-container">
+
+        <!-- Search -->
+
+        <div class="registration-search">
+
+            <input
+                type="text"
+                id="registrationSearch"
+                placeholder=" Search by student, email or event..."
+                onkeyup="searchRegistrations()"
+            >
+
+        </div>
+
+
+        <!-- Registration Count -->
+
+        <div class="registration-summary">
+
+            <div class="summary-icon">
+                
+            </div>
+
+            <div>
+                <h3>Total Registrations</h3>
+
+                <p>
+                    {{ registrations|length }}
+                    registration(s) found
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Table -->
+
+        <div class="registration-table-wrapper">
+
+            <table class="registrations-table"
+                   id="registrationsTable">
+
+                <thead>
+
+                    <tr>
+                        <th>Registration ID</th>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>Event Name</th>
+                        <th>Event Date</th>
+                        <th>Venue</th>
+                        <th>Registration Date</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for registration in registrations %}
+
+                    <tr>
+
+                        <td>
+                            <span class="registration-id">
+                                #{{ registration[0] }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <strong>
+                                {{ registration[1] }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ registration[2] }}
+                        </td>
+
+                        <td>
+                            <span class="event-name-badge">
+                                 {{ registration[3] }}
+                            </span>
+                        </td>
+
+                        <td>
+                             {{ registration[4] }}
+                        </td>
+
+                        <td>
+                             {{ registration[5] }}
+                        </td>
+
+                        <td>
+                            {{ registration[6] }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Empty Message -->
+
+        {% if not registrations %}
+
+        <div class="no-registrations">
+
+            <div class="empty-icon">
+                
+            </div>
+
+            <h2>No Event Registrations</h2>
+
+            <p>
+                No students have registered for any event yet.
+            </p>
+
+            <a href="/events" class="view-events-btn">
+                View Events
+            </a>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- Navigation Buttons -->
+
+        <div class="registration-page-buttons">
+
+            <a href="/dashboard" class="dashboard-btn">
+                 Back to Dashboard
+            </a>
+
+            <a href="/" class="home-btn">
+                 Home
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <h3>IMS Events</h3>
+
+        <p>
+            College Event Management & Student Registration System
+        </p>
+
+        <p>
+             2026 IMS Noida | CCS University | BCA Minor Project
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= SEARCH SCRIPT ================= -->
+
+<script>
+
+function searchRegistrations() {
+
+    let input =
+        document.getElementById("registrationSearch")
+        .value
+        .toLowerCase();
+
+    let rows =
+        document.querySelectorAll(
+            "#registrationsTable tbody tr"
+        );
+
+    rows.forEach(function(row) {
+
+        let text =
+            row.innerText.toLowerCase();
+
+        if (text.includes(input)) {
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
+

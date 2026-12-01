@@ -1,3 +1,4 @@
+
 from flask import Flask, render_template, request, redirect, session
 import mysql.connector
 import os
@@ -18,15 +19,57 @@ app.secret_key = os.getenv(
 # MYSQL DATABASE CONNECTION
 # =========================================================
 
-db = mysql.connector.connect(
-    host=os.getenv("MYSQLHOST", "localhost"),
-    port=int(os.getenv("MYSQLPORT", "3306")),
-    user=os.getenv("MYSQLUSER", "root"),
-    password=os.getenv("MYSQLPASSWORD"),
-    database=os.getenv("MYSQLDATABASE", "college_event_db"),
-    auth_plugin="caching_sha2_password",
-    use_pure=True
-)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+CA_CERT = os.path.join(BASE_DIR, "isrgrootx1.pem")
+
+
+def create_db_connection():
+
+    return mysql.connector.connect(
+        host=os.getenv("MYSQLHOST", "localhost"),
+        port=int(os.getenv("MYSQLPORT", "3306")),
+        user=os.getenv("MYSQLUSER", "root"),
+        password=os.getenv("MYSQLPASSWORD"),
+        database=os.getenv("MYSQLDATABASE", "college_event_db"),
+
+        ssl_ca=CA_CERT,
+        ssl_verify_cert=True,
+        ssl_verify_identity=True,
+
+        connection_timeout=20,
+        use_pure=True
+    )
+
+
+db = create_db_connection()
+
+
+# =========================================================
+# DATABASE CONNECTION RECONNECT
+# =========================================================
+
+@app.before_request
+def refresh_db_connection():
+
+    if request.endpoint in ("home", "static"):
+        return
+
+    try:
+
+        db.ping(
+            reconnect=True,
+            attempts=3,
+            delay=2
+        )
+
+    except mysql.connector.Error:
+
+        app.logger.exception(
+            "Database connection failed"
+        )
+
+        raise
 
 
 # =========================================================
@@ -51,6 +94,7 @@ def is_admin_logged_in():
 
 @app.route("/")
 def home():
+
     return render_template("index.html")
 
 
@@ -409,7 +453,6 @@ def delete_student(student_id):
 
     try:
 
-        # Delete registrations first
         cursor.execute(
             """
             DELETE FROM registrations
@@ -418,7 +461,6 @@ def delete_student(student_id):
             (student_id,)
         )
 
-        # Delete student
         cursor.execute(
             """
             DELETE FROM students
@@ -514,21 +556,18 @@ def dashboard():
 
     cursor = db.cursor()
 
-    # Total students
     cursor.execute(
         "SELECT COUNT(*) FROM students"
     )
 
     total_students = cursor.fetchone()[0]
 
-    # Total events
     cursor.execute(
         "SELECT COUNT(*) FROM events"
     )
 
     total_events = cursor.fetchone()[0]
 
-    # Total registrations
     cursor.execute(
         "SELECT COUNT(*) FROM registrations"
     )
@@ -665,7 +704,6 @@ def delete_event(event_id):
 
     try:
 
-        # Delete registrations first
         cursor.execute(
             """
             DELETE FROM registrations
@@ -674,7 +712,6 @@ def delete_event(event_id):
             (event_id,)
         )
 
-        # Delete event
         cursor.execute(
             """
             DELETE FROM events
